@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18. Image Editor</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    img { max-width: 500px; border: 2px solid #333; margin: 20px 0; }
+    input[type="range"] { width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>Rasm Tahrirlovchi</h1>
+  <input type="file" id="upload" accept="image/*">
+  <br><br>
+  <img id="image" src="https://picsum.photos/id/1015/600/400" alt="Rasm">
+  
+  <div>
+    <label>Brightness: </label><input type="range" id="brightness" min="0" max="200" value="100" oninput="applyFilters()">
+    <label>Contrast: </label><input type="range" id="contrast" min="0" max="200" value="100" oninput="applyFilters()">
+  </div>
+
+  <script>
+    const img = document.getElementById('image');
+    const fileInput = document.getElementById('upload');
+
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) {
+        img.src = URL.createObjectURL(file);
+      }
+    });
+
+    function applyFilters() {
+      const brightness = document.getElementById('brightness').value;
+      const contrast = document.getElementById('contrast').value;
+      img.style.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
+    }
+  </script>
+</body>
+</html>
